@@ -1,0 +1,160 @@
+/* =========================================================
+   screens.css – TỪNG MÀN HÌNH CỦA GAME
+   Chứa: màn quay đội, màn "đội hình đã đủ", màn ban/pick map, màn thi đấu (tỉ số, từng map, diễn biến),
+   màn kết quả, và kiểu thu gọn cột đội khi ở bố cục 3 cột.
+   Người mới muốn đổi giao diện của một màn cụ thể thì tìm theo các dòng chú thích tiêu đề bên dưới (ví dụ "Ban/pick map").
+   ========================================================= */
+/* Quay số */
+.spin-stage {
+  display: grid; gap: var(--s4); justify-items: center; text-align: center;
+  padding: 48px var(--s4); border: 1px solid var(--line);
+  background:
+    radial-gradient(400px 160px at 50% 40%, rgba(255,77,94,.14), transparent 70%),
+    repeating-linear-gradient(135deg, rgba(255,255,255,.025) 0 2px, transparent 2px 12px),
+    rgba(0,0,0,.18);
+}
+.spin-stage .tag { border-color: transparent; background: none; }
+.spinner {
+  font-family: var(--font-display); font-weight: 700; font-size: clamp(24px, 4.5vw, 38px); line-height: 1.2; min-height: 1.3em;
+  color: var(--fg); letter-spacing: .04em; text-transform: uppercase;
+}
+.spinner:not(:empty) { text-shadow: 0 0 30px rgba(255,77,94,.45); }
+.spin-stage .btn { min-width: 200px; }
+
+/* Ban/pick map */
+.veto-seq { display: flex; flex-wrap: wrap; gap: var(--s1); counter-reset: vs; }
+.veto-seq span {
+  font-family: var(--font-display); font-size: 12px; font-weight: 500; padding: 5px 10px 5px 8px; color: var(--muted);
+  text-transform: uppercase; letter-spacing: .05em; display: flex; align-items: center; gap: 6px;
+  background: rgba(255,255,255,.03); border: 1px solid var(--line); border-bottom: 2px solid var(--wc, var(--line-2));
+}
+.veto-seq span::before { counter-increment: vs; content: counter(vs); font-size: 10px; opacity: .6; }
+.veto-seq span.me { --wc: var(--win); }
+.veto-seq span.op { --wc: var(--accent); }
+.veto-seq span.dec { --wc: var(--gold); }
+.veto-seq span.now { background: color-mix(in srgb, var(--wc) 22%, var(--panel-2)); color: #fff; border-color: var(--wc); }
+.veto-seq span.past { opacity: .4; }
+.turn {
+  font-family: var(--font-display); font-size: 18px; font-weight: 700; display: flex; align-items: center; gap: 10px;
+  padding: 10px var(--s4); background: rgba(255,255,255,.03); border-left: 3px solid var(--tc, var(--fg));
+}
+.turn::before { content: ""; width: 8px; height: 8px; flex: none; background: var(--tc, var(--fg)); box-shadow: 0 0 0 0 var(--tc, var(--fg)); }
+.turn.me { --tc: var(--win); color: var(--win); background: color-mix(in srgb, var(--win) 8%, transparent); }
+.turn.op { --tc: var(--accent); color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, transparent); }
+.turn.me::before, .turn.op::before { animation: ping 1.4s var(--ease) infinite; }
+@keyframes ping { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--tc) 70%, transparent); } 100% { box-shadow: 0 0 0 8px transparent; } }
+.maps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 1240px) and (min-width: 1101px) { .layout.vs3 .maps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.map {
+  position: relative; aspect-ratio: 16 / 10; min-height: 104px; padding: 10px 12px; border: 1px solid var(--line); color: #fff; font: inherit; text-align: left;
+  /* Các lớp nền (trên xuống): lớp tối cho chữ dễ đọc, ảnh map trong img/,
+     ảnh map trên web (dự phòng), và màu gradient khi không có ảnh nào */
+  background: linear-gradient(to top, rgba(6,9,18,.92) 0%, rgba(6,9,18,.35) 50%, rgba(6,9,18,.05) 80%),
+              var(--img, none) center / cover no-repeat,
+              var(--img2, none) center / cover no-repeat,
+              linear-gradient(135deg, var(--m1), var(--m2));
+  cursor: pointer; display: grid; align-content: end; gap: 6px; overflow: hidden;
+  transition: transform .2s var(--ease), filter .2s var(--ease), border-color .2s var(--ease), box-shadow .2s var(--ease);
+}
+.map:not(:disabled):hover { transform: translateY(-3px); filter: brightness(1.12); }
+.maps.turn-ban .map:not(:disabled):hover { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 14px 28px -14px rgba(255,77,94,.7); }
+.maps.turn-pick .map:not(:disabled):hover { border-color: var(--win); box-shadow: 0 0 0 1px var(--win), 0 14px 28px -14px rgba(63,224,189,.6); }
+.maps.turn-ban .map:not(:disabled), .maps.turn-pick .map:not(:disabled) { border-color: var(--line-2); }
+.map:disabled { cursor: default; }
+.map .mname { font-family: var(--font-display); font-size: 20px; line-height: 1.1; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; text-shadow: 0 2px 10px rgba(0,0,0,.7); }
+.map .hints { display: flex; flex-wrap: wrap; gap: 4px; }
+.map .hint { font-size: 11.5px; line-height: 1.4; background: rgba(0,0,0,.55); padding: 1px 6px; white-space: nowrap; }
+.map .hint.op { background: color-mix(in srgb, var(--accent) 75%, #000); }
+.map.banned { filter: grayscale(1) brightness(.5); }
+.map.banned .mname { text-decoration: line-through; text-decoration-thickness: 2px; text-decoration-color: var(--accent); }
+.map.is-pick.by-me { border-color: var(--win); box-shadow: inset 0 0 0 1px var(--win); }
+.map.is-pick.by-op { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.map.is-decider { border-color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold); }
+.map .stamp { position: absolute; top: 8px; left: 8px; font-family: var(--font-display); font-size: 11px; padding: 2px 8px; font-weight: 700; letter-spacing: .06em; }
+.stamp.ban { background: #05070d; color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 50%, transparent); }
+.stamp.pick-me { background: var(--win); color: #04241d; }
+.stamp.pick-op { background: var(--accent); color: #fff; }
+.stamp.dec { background: var(--gold); color: #3a2a00; }
+
+/* Thi đấu */
+.versus {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: var(--s4); align-items: center;
+  padding: var(--s4); border: 1px solid var(--line);
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--win) 12%, transparent), transparent 40%, transparent 60%, color-mix(in srgb, var(--accent) 14%, transparent)),
+    rgba(0,0,0,.2);
+}
+.versus .side { display: grid; gap: 6px; min-width: 0; }
+.versus .side h3 { font-size: 17px; line-height: 1.2; color: var(--win); text-transform: uppercase; letter-spacing: .04em; }
+.versus .side.right h3 { color: var(--accent); }
+.versus .side.right { text-align: right; justify-items: end; }
+.versus .score {
+  font-family: var(--font-display); font-size: 52px; line-height: 1; font-weight: 700; font-variant-numeric: tabular-nums;
+  display: flex; align-items: center; gap: 14px; padding: 6px 18px; background: rgba(0,0,0,.35); border: 1px solid var(--line);
+}
+.versus .score i { font-style: normal; font-size: 28px; color: var(--muted); }
+.versus .score .lead { color: var(--win); }
+.versus .score .op.lead { color: var(--accent); }
+.names { font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
+.series { display: grid; gap: 6px; }
+.srow {
+  display: grid; grid-template-columns: 34px minmax(0, 1fr) auto auto; gap: var(--s3); align-items: center;
+  padding: 10px var(--s4); background: var(--panel-2); border: 1px solid var(--line); border-left: 3px solid var(--line-2);
+}
+.srow .mapn { font-family: var(--font-display); font-weight: 700; font-size: 16px; text-transform: uppercase; letter-spacing: .05em; }
+.srow.w { border-left-color: var(--win); background: linear-gradient(90deg, color-mix(in srgb, var(--win) 10%, var(--panel-2)), var(--panel-2) 50%); }
+.srow.l { border-left-color: var(--accent); background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 10%, var(--panel-2)), var(--panel-2) 50%); }
+.srow.next { border-color: var(--line-2); border-left-color: var(--fg); }
+.srow.skip { opacity: .5; }
+.srow .num { color: var(--muted); font-size: 12px; font-family: var(--font-display); }
+.srow .mscore { font-family: var(--font-display); font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.res { font-family: var(--font-display); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.res.w { color: var(--win); }
+.res.l { color: var(--accent); }
+.srow .res { min-width: 64px; text-align: right; }
+.log { display: grid; gap: 4px; }
+.log p {
+  margin: 0; padding: 8px 12px 8px 14px; font-size: 14px; position: relative;
+  background: rgba(255,255,255,.025); border-left: 3px solid var(--line-2);
+}
+.log p.good { border-left-color: var(--win); color: #bff5e8; }
+.log p.bad { border-left-color: var(--accent); color: #ffc2c8; }
+.chance { display: grid; gap: 4px; min-width: 160px; }
+.meter { height: 6px; background: rgba(255,255,255,.08); overflow: hidden; }
+.meter i { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), var(--gold) 50%, var(--win)); background-size: 300px 100%; transition: width .4s var(--ease); }
+
+/* Kết quả */
+.result-card {
+  display: grid; gap: var(--s4); justify-items: center; text-align: center; padding: 40px var(--s4) var(--s5);
+  border: 1px solid var(--line);
+  background: radial-gradient(500px 200px at 50% 0%, color-mix(in srgb, var(--rc2, var(--accent)) 22%, transparent), transparent 70%), rgba(0,0,0,.18);
+}
+.result-card.champ { --rc2: var(--gold); border-color: color-mix(in srgb, var(--gold) 45%, var(--line)); }
+.result-card .trophy { font-size: 44px; line-height: 1; filter: drop-shadow(0 0 18px rgba(244,193,78,.6)); }
+.result-head { font-size: clamp(30px, 6vw, 56px); line-height: 1.05; text-transform: uppercase; letter-spacing: .04em; }
+.result-head.champ { color: var(--gold); text-shadow: 0 0 36px rgba(244,193,78,.45); }
+.result-card .faces { justify-content: center; }
+.result-card .tag { border-color: transparent; background: none; }
+.history { display: grid; gap: 6px; width: 100%; max-width: 480px; margin-top: var(--s2); }
+.history div {
+  display: flex; justify-content: space-between; align-items: center; gap: var(--s3); padding: 10px 14px; text-align: left;
+  background: var(--panel-2); border: 1px solid var(--line); font-size: 14px;
+}
+.history div:has(.res.w) { border-left: 3px solid var(--win); }
+.history div:has(.res.l) { border-left: 3px solid var(--accent); }
+.history .res { font-size: 16px; padding: 2px 10px; background: rgba(0,0,0,.25); }
+.copy-box { width: 100%; max-width: 480px; background: var(--panel-2); color: var(--fg); border: 1px solid var(--line); padding: 8px; font: 13px/1.5 var(--font-body); }
+
+/* Màn "Đội hình đã đủ" */
+.ready { display: grid; gap: var(--s3); padding: var(--s4); border: 1px solid var(--line); background: rgba(0,0,0,.18); }
+.ready .faces { gap: var(--s2); }
+.ready p { margin: 0; }
+
+/* Cột hẹp (ban/pick, thi đấu): thu gọn dòng tuyển thủ */
+.layout.vs3 #myBox, .layout.vs3 #oppBox { padding: var(--s4); gap: var(--s3); }
+.layout.vs3 .box-title h2 { font-size: 18px; }
+.layout.vs3 .slot { gap: 10px; padding: 6px 10px 6px 6px; }
+.layout.vs3 .slot .ava { width: 40px; height: 40px; }
+.layout.vs3 .slot .pname { font-size: 16px; }
+.layout.vs3 .slot .rating { font-size: 17px; min-width: 38px; }
+.layout.vs3 .power b { font-size: 24px; }

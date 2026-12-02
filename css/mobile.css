@@ -1,0 +1,107 @@
+/* =========================================================
+   mobile.css – GIAO DIỆN ĐIỆN THOẠI (màn hình rộng tối đa 640px)
+   Chứa: thanh đội ở đáy màn hình (.dock), bảng "Đội của bạn" trượt lên, và các chỉnh sửa
+   cho màn hình nhỏ. File này phải được nạp CUỐI CÙNG để thắng các file CSS khác.
+   Người mới muốn chỉnh cỡ chữ, khoảng cách trên điện thoại thì sửa trong khối @media ở đây.
+   ========================================================= */
+/* ================= GIAO DIỆN ĐIỆN THOẠI ================= */
+.dock { display: none; }
+
+@media (max-width: 640px) {
+  body { font-size: 14px; }
+  .wrap { padding-block: 20px 112px; gap: var(--s4); }  /* chừa chỗ cho thanh đội ở dưới */
+  h1 { font-size: 23px; letter-spacing: .03em; }
+  header { gap: 6px; }
+  header .sub { font-size: 13px; }
+
+  /* Thanh tiến trình: 1 hàng, vuốt ngang được */
+  .steps { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -4px; padding-inline: 4px; }
+  .steps::-webkit-scrollbar { display: none; }
+  .steps li { flex: none; font-size: 12px; padding: 6px 14px 6px 12px; }
+
+  .box { padding: var(--s4); gap: var(--s3); }
+  .box-title h2 { font-size: 18px; }
+  .btn { width: 100%; padding: 14px 20px; }        /* nút to, dễ bấm bằng ngón tay */
+  .row { flex-direction: column; align-items: stretch; }
+  .spin-stage { padding: 36px var(--s3); }
+
+  /* Thẻ đội lúc quay: gọn lại, chỉ hiện logo + ảnh 5 người */
+  .card { padding: var(--s3) 14px; }
+  .card .mini-roster { display: none; }
+  .card .name { font-size: 17px; }
+  .card .name.team-name { min-height: 0; }
+
+  /* Thẻ tuyển thủ */
+  .player { grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--s3); padding: var(--s2) var(--s3) var(--s2) var(--s2); }
+  .player .ava.lg { width: 48px; height: 48px; }
+
+  /* Bảng thông số */
+  .sb-head .name { font-size: 20px; }
+  .rating.big { font-size: 32px; }
+  .sb-head .team-name { flex-wrap: wrap; }
+
+  /* Ban/pick: 2 map mỗi hàng */
+  .maps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s2); }
+  .map { min-height: 96px; padding: var(--s2) 10px; }
+  .map .mname { font-size: 17px; }
+  .veto-seq span { font-size: 10.5px; padding: 3px 7px 3px 6px; }
+  .turn { font-size: 15px; padding: var(--s2) var(--s3); }
+
+  /* Tỉ số: số ở trên, 2 đội ở dưới chia đôi */
+  .versus { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "score score" "left right"; gap: var(--s3) var(--s2); padding: var(--s3); }
+  .versus .score { grid-area: score; justify-self: center; font-size: 40px; padding: 4px 16px; }
+  .versus .side { grid-area: left; }
+  .versus .side.right { grid-area: right; }
+  .versus .side h3 { font-size: 14px; }
+  .versus .faces { gap: 3px; flex-wrap: nowrap; }
+  .versus .faces .ava.sm { width: 26px; height: 26px; }
+  .versus .faces .ava b { font-size: 9px; }
+  .names { font-size: 11px; }
+  .statbox { scroll-margin-bottom: 90px; }        /* cuộn tới thì không bị thanh đội che */
+  .srow { grid-template-columns: 26px minmax(0, 1fr) auto auto; padding: var(--s2) var(--s3); gap: var(--s2); }
+  .srow .mapn { font-size: 15px; }
+  .srow .res { min-width: 0; }
+  .chance { min-width: 0; }
+  .result-card { padding: 28px var(--s3) var(--s4); }
+
+  /* Khung đội: thu gọn từng dòng */
+  .slot { padding: 6px 10px 6px 6px; gap: 10px; }
+  .slot .ava { width: 40px; height: 40px; }
+  .slot .pname { font-size: 15px; }
+  .slot .rating { font-size: 17px; }
+
+  /* "Đội của bạn" thành bảng trượt lên từ thanh dưới cùng */
+  #myBox { display: none; }
+  #myBox.open {
+    display: grid; position: fixed; z-index: 30; left: 0; right: 0;
+    bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+    max-height: 72vh; overflow-y: auto; overscroll-behavior: contain;
+    padding-top: 28px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    border-width: 1px 0 0; border-radius: 14px 14px 0 0;
+    background: var(--panel);
+    box-shadow: 0 -16px 40px rgba(0, 0, 0, .6), 0 0 0 100vmax rgba(3, 6, 14, .6);   /* lớp tối phủ phía sau */
+    animation: sheet .28s var(--ease);
+  }
+  #myBox.open::before { left: 50%; top: 10px; width: 40px; height: 4px; border-radius: 2px; transform: translateX(-50%); background: var(--line-2); }
+  @keyframes sheet { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+  /* Thanh đội cố định ở đáy màn hình */
+  .dock {
+    display: flex; align-items: center; gap: var(--s3);
+    position: fixed; z-index: 31; left: 0; right: 0; bottom: 0;
+    padding: 10px max(16px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+    background: color-mix(in srgb, var(--panel) 88%, transparent);
+    -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2);
+    border: 0; border-top: 1px solid var(--line-2); box-shadow: 0 -10px 30px rgba(0,0,0,.45);
+    color: var(--fg); font: inherit; text-align: left; cursor: pointer;
+  }
+  .dock::before { content: ""; position: absolute; left: 0; top: -1px; width: 64px; height: 2px; background: var(--accent); }
+  .dock .faces { flex: 1; flex-wrap: nowrap; gap: 5px; min-width: 0; }
+  .dock .ava { width: 38px; height: 38px; }
+  .dock .dock-power { display: grid; text-align: right; font-size: 10.5px; line-height: 1.3; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+  .dock .dock-power b { font-family: var(--font-display); font-size: 22px; line-height: 1.1; letter-spacing: 0; color: var(--accent); }
+  .dock .chev { display: grid; place-items: center; width: 28px; height: 28px; font-size: 12px; color: var(--fg); background: rgba(255,255,255,.07); transition: transform .25s var(--ease); }
+  .dock[aria-expanded="true"] .chev { transform: rotate(180deg); }
+}
