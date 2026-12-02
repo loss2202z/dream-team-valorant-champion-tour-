@@ -120,3 +120,26 @@ const TEAM_DATA = [
   ["Version1", 2021, "Dự Masters Reykjavík 2021", ["Sunset", "Split", "Lotus"],
     [["Zellsis","S",89,[1.09, 224, 1.1, 73, 149.4, 0.91, 16]], ["effys","I",88,[1.06, 190, 1.1, 73, 117.7, 0.85, 23]], ["penny","D",87,[1.03, 225, 1.07, 69, 144, 1.09, 19]], ["vanity","C",81,[0.88, 200, 0.91, 71, 120.5, 1.09, 19]], ["jammyz","F",80,[0.86, 177, 0.8, 67, 120.9, 0.83, 16]]]],
 ];
+
+/* IGL (đội trưởng chỉ huy) của từng đội-năm, tra trên Liquipedia / vlr.gg.
+   Đội nào không xác minh được thì không có trong danh sách (Paper Rex 2026, Vitality 2026). */
+const IGL = {
+  "Acend 2021": "BONECOLD", "Cloud9 2021": "vanity", "Fnatic 2021": "Boaster",
+  "G2 Esports 2021": "koldamenta", "Gambit 2021": "Redgar", "KRÜ Esports 2021": "Klaus",
+  "NUTURN 2021": "solo", "Sentinels 2021": "ShahZaM", "Team Envy 2021": "FiNESSE",
+  "Version1 2021": "effys", "DRX 2022": "stax", "FPX 2022": "ANGE1",
+  "LOUD 2022": "saadhak", "OpTic 2022": "FiNESSE", "Paper Rex 2022": "Benkai",
+  "ZETA DIVISION 2022": "Laz", "DRX 2023": "stax", "EDG 2023": "nobody",
+  "Evil Geniuses 2023": "Boostio", "Fnatic 2023": "Boaster", "LOUD 2023": "saadhak",
+  "NRG 2023": "FiNESSE", "Paper Rex 2023": "f0rsakeN", "Sentinels 2023": "dephh",
+  "FUT Esports 2024": "AtaKaptan", "Fnatic 2024": "Boaster", "G2 Esports 2024": "valyn",
+  "Gen.G 2024": "Munchkin", "LOUD 2024": "saadhak", "Leviatán 2024": "kiNgg",
+  "Paper Rex 2024": "f0rsakeN", "Sentinels 2024": "johnqt", "Team Heretics 2024": "Boo",
+  "DRX 2025": "MaKo", "EDG 2025": "nobody", "Fnatic 2025": "Boaster",
+  "G2 Esports 2025": "valyn", "Gen.G 2025": "Munchkin", "NRG 2025": "Ethan",
+  "Paper Rex 2025": "f0rsakeN", "T1 2025": "stax", "Vitality 2025": "Sayf",
+  "Wolves Esports 2025": "SiuFatBB", "EDG 2024": "nobody", "100 Thieves 2026": "vora",
+  "FUT Esports 2026": "sociablEE", "G2 Esports 2026": "valyn", "LOUD 2026": "erde",
+  "Leviatán 2026": "kiNgg", "NRG 2026": "Ethan", "Nongshim RedForce 2026": "Francis",
+  "Xi Lai Gaming 2026": "WsLeo",
+};

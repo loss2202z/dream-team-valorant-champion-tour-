@@ -34,13 +34,13 @@ function renderLineup() {
       ${face}
       <div>
         <div class="role-label">${role}</div>
-        <div class="pname">${p ? p.name : "Trống"}</div>
+        <div class="pname">${p ? pn(p) : "Trống"}</div>
         <div class="pteam">${p ? logo(p.team) + `<span>${label(p.team)}</span>` : "<span>Chưa chọn</span>"}</div>
       </div>
       <span class="rating">${p ? p.rating : ""}</span>
     </div>`;
   }).join("");
-  $("#filled").textContent = `${filledCount()}/5`;
+  $("#filled").textContent = filledCount() ? `${myTeamName()} · ${filledCount()}/5` : "0/5";
   $("#power").textContent = filledCount() ? myPower().toFixed(1) : "–";
   const ms = synergy(myPlayers());
   $("#syn").innerHTML = `<span>Ăn ý <b>+${ms.total.toFixed(2)}</b></span><small>${synergyText(ms)}</small>`;
@@ -84,7 +84,7 @@ function renderOpponent() {
       ${avatar(p)}
       <div>
         <div class="role-label">${p.role}</div>
-        <div class="pname">${p.name}</div>
+        <div class="pname">${pn(p)}</div>
         <div class="pteam">${logo(p.team)}<span>${label(p.team)}</span></div>
       </div>
       <span class="rating">${p.rating}</span>
@@ -114,7 +114,7 @@ function showStats(p) {
   box.dataset.role = p.role;
   box.innerHTML = `
     <div class="sb-head">${avatar(p, "lg")}
-      <div><div class="name">${p.name}</div>
+      <div><div class="name">${pn(p)}</div>
       <div class="role-label team-name">${p.role} · ${logo(p.team)}${label(p.team)}</div>
       ${why ? `<div class="meta">Không chọn được: ${why}</div>` : ""}</div>
       <span class="rating big">${p.rating}</span></div>
@@ -128,7 +128,7 @@ function showStats(p) {
       <div><span>HS%</span><b>${s.hs}</b></div>
       <div class="wide"><span>Map sở trường</span><b>${p.team.maps.join(", ")}</b></div>
     </div>
-    <p class="note">Số liệu thật trên vlr.gg (${p.team.event}). Điểm ${p.rating} được tính bằng cách so Rating với mặt bằng của chính giải đó, để các năm công bằng với nhau.</p>
+    <p class="note">Số liệu thật trên vlr.gg (${p.team.event}). Điểm ${p.igl ? p.baseRating : p.rating} được tính bằng cách so Rating với mặt bằng của chính giải đó, để các năm công bằng với nhau.${p.igl ? ` Là IGL nên được cộng thêm +${IGL_BONUS} → ${p.rating}.` : ""}</p>
     ${TOUCH && !why && S.chosenTeam ? `<button class="btn" data-act="confirm" data-i="${S.chosenTeam.players.indexOf(p)}">Chọn ${p.name}</button>` : ""}`;
   // Đánh dấu thẻ đang xem
   document.querySelectorAll(".card.player").forEach((c) =>
@@ -158,7 +158,7 @@ function renderDraft() {
       const why = blockReason(p);
       return `<button class="card player" data-role="${p.role}" data-act="player" data-i="${i}" ${why ? "disabled" : ""}>
         ${avatar(p, "lg")}
-        <div><div class="name">${p.name}</div><div class="role-label">${p.role}${why ? " · " + why : ""}</div></div>
+        <div><div class="name">${pn(p)}</div><div class="role-label">${p.role}${why ? " · " + why : ""}</div></div>
         <span class="meta">${t.maps.join(" · ")}</span>
         <span class="rating">${p.rating}</span>
       </button>`;
@@ -176,7 +176,7 @@ function renderDraft() {
 
   if (S.offer.length) {
     const cards = S.offer.map((t, i) => {
-      const roster = t.players.map((p) => `<div class="${blockReason(p) ? "full" : "open"}" data-role="${p.role}"><span>${p.name}</span><span>${p.role}</span></div>`).join("");
+      const roster = t.players.map((p) => `<div class="${blockReason(p) ? "full" : "open"}" data-role="${p.role}"><span>${pn(p)}</span><span>${p.role}</span></div>`).join("");
       return `<button class="card" data-act="team" data-i="${i}">
         <span class="name team-name">${logo(t, "lg")}${label(t)}</span>
         <span class="meta">${t.event}</span>
@@ -286,7 +286,7 @@ function renderSeries() {
 
   setPanel(`<div class="box-title"><h2>${stage.name} · Bo${sr.bo}</h2><span class="tag">Thắng ${need} map để đi tiếp</span></div>
     <div class="versus">
-      <div class="side"><h3>Đội của bạn</h3>
+      <div class="side"><h3>${myTeamName()}</h3>
         <div class="faces">${myPlayers().map((p) => avatar(p, "sm")).join("")}</div>
         <div class="names">${myPlayers().map((p) => p.name).join(" · ")}</div></div>
       <div class="score" aria-label="Tỉ số ${sr.myW} - ${sr.opW}"><span class="me ${sr.myW > sr.opW ? "lead" : ""}">${sr.myW}</span><i>:</i><span class="op ${sr.opW > sr.myW ? "lead" : ""}">${sr.opW}</span></div>

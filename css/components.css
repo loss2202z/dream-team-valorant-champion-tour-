@@ -181,3 +181,10 @@
 /* Hiệu ứng hiện ra nhẹ mỗi khi khung giữa đổi nội dung */
 @keyframes pop { from { transform: translateY(6px); opacity: .5; } to { transform: none; opacity: 1; } }
 .pop { animation: pop .3s var(--ease); }
+
+/* Huy hiệu IGL cạnh tên tuyển thủ */
+.igl {
+  display: inline-block; margin-left: 6px; padding: 1px 5px; vertical-align: middle;
+  font-family: var(--font-display); font-size: 10px; font-weight: 700; letter-spacing: .08em; line-height: 1.4;
+  color: #3a2a00; background: var(--gold); border-radius: 3px;
+}

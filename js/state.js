@@ -15,8 +15,28 @@ const TEAMS = TEAM_DATA.map(([name, year, event, maps, players]) => {
   // Xếp lại theo vai trò (Duelist → Initiator → Controller → Sentinel → Flex)
   // để thứ tự không để lộ ai mạnh ai yếu
   t.players.sort((a, b) => ROLES.indexOf(a.role) - ROLES.indexOf(b.role));
+  // Đánh dấu IGL của đội-năm này và cộng thêm điểm
+  t.players.forEach((p) => {
+    if (IGL[`${name} ${year}`] === p.name) {
+      p.igl = true;
+      p.baseRating = p.rating;
+      p.rating = Math.min(99, p.rating + IGL_BONUS);
+    }
+  });
   return t;
 });
+
+/* Tên tuyển thủ kèm huy hiệu IGL (dùng khi vẽ giao diện) */
+const pn = (p) => p.name + (p.igl ? ' <span class="igl" title="IGL – đội trưởng chỉ huy">IGL</span>' : "");
+
+/* Tên đội = chữ cái đầu của 5 tuyển thủ, xếp theo vai trò (D → I → C → S → F).
+   Ví dụ aspas, Sacy, pANcada, Less, saadhak → "ASPLS" */
+function teamInitials(players) {
+  return players.slice()
+    .sort((a, b) => ROLES.indexOf(a.role) - ROLES.indexOf(b.role))
+    .map((p) => p.name[0].toUpperCase()).join("");
+}
+const myTeamName = () => (filledCount() ? teamInitials(myPlayers()) : "Đội của bạn");
 
 /* =========================================================
    2. TRẠNG THÁI GAME

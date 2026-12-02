@@ -36,6 +36,10 @@ const SYNERGY_BASE = 0.5, SAME_ORG = 1.5, SAME_TEAM_YEAR = 2;
    đủ 2 người → +1,  đủ 3 người → +2,  đủ 4 người → +3 */
 const ROLL_BONUS = { 2: 1, 3: 2, 4: 3 };
 
+/* IGL được cộng thêm điểm vì Rating của vlr.gg chỉ đo khả năng bắn,
+   không tính công chỉ huy. Muốn đổi mức thưởng thì sửa số này. */
+const IGL_BONUS = 5;
+
 /* Tên các đội đối thủ (đội hình trộn ngẫu nhiên, xem hàm makeOpp trong rules.js) */
 const OPP_NAMES = ["Team Phantom", "Team Vandal", "Team Operator", "Team Spectre", "Team Odin", "Team Sheriff", "Team Outlaw"];
 

@@ -118,7 +118,7 @@ function makeOpp(stageIdx, name, banned) {
   const count = {};
   players.forEach((p) => p.team.maps.forEach((m) => (count[m] = (count[m] || 0) + 1)));
   const maps = Object.keys(count).sort((a, b) => count[b] - count[a]).slice(0, 3);
-  return { name, maps, players, event: "Đội hình trộn ngẫu nhiên" };
+  return { name: teamInitials(players), maps, players, event: "Đội hình trộn ngẫu nhiên" };
 }
 
 function startTournament() {
