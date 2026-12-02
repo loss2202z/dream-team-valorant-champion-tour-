@@ -156,11 +156,11 @@ function renderDraft() {
     const t = S.chosenTeam;
     const rows = t.players.map((p, i) => {
       const why = blockReason(p);
-      return `<button class="card player" data-role="${p.role}" data-act="player" data-i="${i}" ${why ? "disabled" : ""}>
-        ${avatar(p, "lg")}
-        <div><div class="name">${pn(p)}</div><div class="role-label">${p.role}${why ? " · " + why : ""}</div></div>
-        <span class="meta">${t.maps.join(" · ")}</span>
-        <span class="rating">${p.rating}</span>
+      // Thẻ dọc kiểu "broadcast": chỉ số to ở góc, ảnh lớn ở giữa, tên ở dưới
+      return `<button class="card player pcard" data-role="${p.role}" data-act="player" data-i="${i}" ${why ? "disabled" : ""}>
+        <span class="pc-top"><span class="rating">${p.rating}</span><span class="pc-role">${p.role.slice(0, 3)}</span></span>
+        ${avatar(p, "xl")}
+        <span class="pc-foot"><span class="name">${pn(p)}</span><span class="role-label">${why || p.role}</span></span>
       </button>`;
     }).join("");
     const free = t.players.filter((p) => !blockReason(p));
@@ -177,7 +177,11 @@ function renderDraft() {
   if (S.offer.length) {
     const cards = S.offer.map((t, i) => {
       const roster = t.players.map((p) => `<div class="${blockReason(p) ? "full" : "open"}" data-role="${p.role}"><span>${pn(p)}</span><span>${p.role}</span></div>`).join("");
-      return `<button class="card" data-act="team" data-i="${i}">
+      // Thứ hạng quyết định màu viền thẻ: vô địch = vàng, á quân = bạc, còn lại = đỏ
+      const place = t.event.startsWith("Vô địch") ? "champ" : t.event.startsWith("Á quân") ? "runner" : "entry";
+      return `<button class="card tcard" data-place="${place}" data-act="team" data-i="${i}">
+        <span class="tc-mark" aria-hidden="true">${logo(t, "xl")}</span>
+        <span class="tc-place">${place === "champ" ? "🏆 Vô địch" : place === "runner" ? "Á quân" : "Dự giải"}</span>
         <span class="name team-name">${logo(t, "lg")}${label(t)}</span>
         <span class="meta">${t.event}</span>
         <div class="faces">${t.players.map((p) => avatar(p, "sm" + (blockReason(p) ? " off" : ""))).join("")}</div>
@@ -287,11 +291,11 @@ function renderSeries() {
   setPanel(`<div class="box-title"><h2>${stage.name} · Bo${sr.bo}</h2><span class="tag">Thắng ${need} map để đi tiếp</span></div>
     <div class="versus">
       <div class="side"><h3>${myTeamName()}</h3>
-        <div class="faces">${myPlayers().map((p) => avatar(p, "sm")).join("")}</div>
+        <div class="faces">${myPlayers().map((p) => avatar(p, "md")).join("")}</div>
         <div class="names">${myPlayers().map((p) => p.name).join(" · ")}</div></div>
       <div class="score" aria-label="Tỉ số ${sr.myW} - ${sr.opW}"><span class="me ${sr.myW > sr.opW ? "lead" : ""}">${sr.myW}</span><i>:</i><span class="op ${sr.opW > sr.myW ? "lead" : ""}">${sr.opW}</span></div>
       <div class="side right"><h3>${label(sr.opp)}</h3>
-        <div class="faces">${sr.opp.players.map((p) => avatar(p, "sm")).join("")}</div>
+        <div class="faces">${sr.opp.players.map((p) => avatar(p, "md")).join("")}</div>
         <div class="names">${sr.opp.players.map((p) => p.name).join(" · ")}</div></div>
     </div>
     <div class="series">${rows}</div>

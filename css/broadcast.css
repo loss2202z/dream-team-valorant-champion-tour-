@@ -1,0 +1,194 @@
+/* =========================================================
+   broadcast.css – PHONG CÁCH "MÀN HÌNH PHÁT SÓNG GIẢI ĐẤU"
+   File này được nạp SAU CÙNG nên đè lên các file CSS khác.
+   Chứa: bảng màu mới, nền ảnh map mờ, tiêu đề kiểu bảng tên TV, thẻ đội có logo chìm,
+   thẻ tuyển thủ dọc ảnh lớn, khung đội, ban/pick và bảng tỉ số kiểu truyền hình.
+   Muốn quay về giao diện cũ: xoá dòng <link ... css/broadcast.css> trong index.html.
+   ========================================================= */
+
+/* ---------- 1. Bảng màu & font ---------- */
+:root {
+  --bg: #0b131c;        /* nền: đen xanh */
+  --panel: #111c27;     /* nền khung */
+  --panel-2: #172431;   /* nền thẻ */
+  --panel-3: #1e2e3d;   /* nền thẻ khi rê chuột */
+  --line: #24384a;      /* viền */
+  --line-2: #34506a;    /* viền đậm */
+  --fg: #ece8e1;        /* chữ chính: trắng ngà */
+  --muted: #8796a5;     /* chữ phụ */
+  --accent: #ff4655;    /* đỏ */
+  --win: #2fe0b5;       /* xanh thắng */
+  --gold: #f2c14e;      /* vàng vô địch */
+  --silver: #c9d3dd;    /* bạc á quân */
+  --font-num: "Anton", "Impact", "Chakra Petch", sans-serif;   /* chữ số & tên đội to */
+}
+
+/* ---------- 2. Nền trang: ảnh map mờ phía sau + sọc chéo ---------- */
+body { background-color: var(--bg); }
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -2; pointer-events: none;
+  background: url("../img/map_Ascent.jpg") center / cover no-repeat;
+  filter: blur(14px) saturate(1.1) brightness(.32);
+  transform: scale(1.08);
+}
+body::after {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(11,19,28,.55) 0%, rgba(11,19,28,.92) 55%, var(--bg) 100%),
+    repeating-linear-gradient(115deg, rgba(255,255,255,.025) 0 2px, transparent 2px 14px);
+}
+
+/* ---------- 3. Tiêu đề kiểu bảng tên trên sóng TV ---------- */
+header { position: relative; padding-left: 18px; }
+header::before {           /* vạch đỏ dọc bên trái */
+  content: ""; position: absolute; left: 0; top: 6px; bottom: 6px; width: 6px;
+  background: linear-gradient(var(--accent), #b3202d);
+}
+header h1 {
+  font-family: var(--font-num); font-weight: 400; letter-spacing: .02em; line-height: 1;
+  font-size: clamp(34px, 6vw, 64px);
+}
+header h1 span {
+  display: inline-block; padding: 0 .18em; margin-left: .1em; color: #fff;
+  background: var(--accent);
+  clip-path: polygon(0 0, 100% 0, 92% 100%, 0 100%);
+}
+
+/* ---------- 4. Khung lớn: góc vát + dải đỏ trên cùng ---------- */
+.box {
+  background: linear-gradient(180deg, rgba(23,36,49,.92), rgba(17,28,39,.94));
+  border: 1px solid var(--line);
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%);
+  backdrop-filter: blur(6px);
+}
+.box-title h2 { font-family: var(--font-num); font-weight: 400; letter-spacing: .04em; font-size: 26px; }
+
+/* ---------- 5. THẺ ĐỘI lúc quay: logo chìm to + viền theo thứ hạng ---------- */
+.grid3 .tcard {
+  position: relative; overflow: hidden; isolation: isolate;
+  min-height: 250px; padding: 18px 16px 14px; gap: 10px;
+  background: linear-gradient(160deg, var(--panel-3), var(--panel-2) 60%);
+  border: 1px solid var(--line-2); border-top: 4px solid var(--place, var(--accent));
+}
+.tcard[data-place="champ"]  { --place: var(--gold); }
+.tcard[data-place="runner"] { --place: var(--silver); }
+.tcard[data-place="entry"]  { --place: var(--accent); }
+.tc-mark { position: absolute; right: -28px; bottom: -22px; z-index: -1; opacity: .12; transform: rotate(-12deg); }
+.tc-mark .logo.xl { width: 190px; height: 190px; filter: grayscale(.2); }
+.tc-place {
+  justify-self: start; font-family: var(--font-display); font-weight: 700; font-size: 11px;
+  letter-spacing: .14em; text-transform: uppercase; padding: 3px 9px;
+  color: #10151c; background: var(--place);
+}
+.grid3 .tcard > * { min-width: 0; }   /* không cho nội dung đẩy thẻ rộng ra */
+.tcard .name { font-family: var(--font-num); font-weight: 400; font-size: 24px; letter-spacing: .02em; line-height: 1.05; overflow-wrap: anywhere; }
+.tcard .name .logo.lg { width: 40px; height: 40px; }
+.tcard .faces { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
+.grid3 .tcard .faces .ava.sm { width: 100%; max-width: none; height: auto; aspect-ratio: 1; }
+.grid3 .tcard:hover:not(:disabled) {
+  transform: translateY(-4px);
+  border-color: var(--place);
+  box-shadow: 0 18px 40px -18px color-mix(in srgb, var(--place) 70%, transparent);
+}
+
+/* ---------- 6. THẺ TUYỂN THỦ dọc, ảnh lớn ---------- */
+.players { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.players .pcard {
+  display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr auto; gap: 0; padding: 0; overflow: hidden;
+  position: relative; text-align: center;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--rc) 38%, var(--panel-2)) 0%, var(--panel-2) 72%);
+  border: 1px solid color-mix(in srgb, var(--rc) 45%, var(--line));
+  border-bottom: 4px solid var(--rc);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%);
+}
+.pcard .pc-top {
+  position: absolute; top: 8px; left: 10px; z-index: 2;
+  display: grid; justify-items: center; line-height: 1; text-shadow: 0 2px 10px rgba(0,0,0,.6);
+}
+.pcard .pc-top .rating {
+  font-family: var(--font-num); font-size: 38px; color: #fff;
+  background: none; border: 0; padding: 0; min-width: 0;
+}
+.pcard .pc-role {
+  font-family: var(--font-display); font-weight: 700; font-size: 11px; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--rc);
+}
+.pcard .ava.xl {
+  width: 100%; height: auto; aspect-ratio: 1 / 1.08; border: 0; clip-path: none;
+  background: radial-gradient(circle at 50% 75%, color-mix(in srgb, var(--rc) 55%, transparent), transparent 70%);
+}
+.pcard .ava.xl img { object-fit: cover; object-position: center top; background: transparent; }
+.pcard .ava.xl b { font-family: var(--font-num); font-size: 44px; font-weight: 400; }
+.pcard .pc-foot {
+  display: grid; gap: 2px; padding: 8px 8px 12px;
+  background: linear-gradient(180deg, transparent, rgba(0,0,0,.35));
+}
+.pcard .pc-foot .name { font-family: var(--font-display); font-weight: 700; font-size: 17px; overflow-wrap: anywhere; }
+.pcard .pc-foot .role-label { font-size: 10px; }
+.players .pcard:hover:not(:disabled) {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px -18px color-mix(in srgb, var(--rc) 80%, transparent);
+}
+.players .pcard.picked { outline: 2px solid var(--gold); outline-offset: -2px; box-shadow: 0 0 0 4px color-mix(in srgb, var(--gold) 25%, transparent); }
+.players .pcard:disabled { filter: grayscale(1) brightness(.55); opacity: 1; }
+
+/* ---------- 7. KHUNG ĐỘI (bạn / đối thủ) ---------- */
+.slot .ava { width: 54px; height: 54px; }
+.slot .pname { font-size: 18px; }
+.slot .rating, .power b, .sb-head .rating.big { font-family: var(--font-num); font-weight: 400; }
+.power b { font-size: 34px; }
+.box-title .tag { font-family: var(--font-display); }
+
+/* ---------- 8. BAN/PICK kiểu truyền hình ---------- */
+.map { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%); }
+.map .mname { font-family: var(--font-num); font-weight: 400; font-size: 30px; letter-spacing: .04em; }
+.map.banned .mname { text-decoration: line-through; text-decoration-color: var(--accent); text-decoration-thickness: 3px; }
+
+/* ---------- 9. BẢNG TỈ SỐ kiểu TV ---------- */
+.versus {
+  padding: 18px 20px;
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--win) 22%, transparent), transparent 38%, transparent 62%, color-mix(in srgb, var(--accent) 24%, transparent)),
+    #0a1119;
+  border: 1px solid var(--line-2);
+  clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 14px 100%, 0 50%);
+}
+.versus .side h3 { font-family: var(--font-num); font-weight: 400; font-size: 34px; letter-spacing: .06em; line-height: 1; }
+.versus .side:first-child h3 { color: var(--win); }
+.versus .side.right h3 { color: var(--accent); }
+.versus .faces .ava.md { width: 44px; height: 44px; }
+.versus .score { font-family: var(--font-num); font-weight: 400; font-size: 64px; line-height: 1; }
+.versus .score span { min-width: .7em; display: inline-block; text-align: center; }
+.srow .mapn { font-family: var(--font-num); font-weight: 400; font-size: 22px; letter-spacing: .05em; }
+.srow .mscore { font-family: var(--font-num); font-weight: 400; font-size: 24px; }
+
+/* ---------- 10. Màn quay đội ---------- */
+.spinner { font-family: var(--font-num); font-weight: 400; letter-spacing: .06em; }
+
+/* ---------- 11. Kích thước ảnh "md" dùng ở bảng tỉ số ---------- */
+.ava.md { width: 44px; height: 44px; }
+.ava.md b { font-size: 14px; }
+
+/* ---------- 12. Màn vừa & điện thoại ---------- */
+@media (max-width: 1100px) {
+  .players { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  header { padding-left: 14px; }
+  header::before { width: 4px; }
+  .box { clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%); }
+  .box-title h2 { font-size: 21px; }
+  .grid3 .tcard { min-height: 0; }
+  .tcard .name { font-size: 22px; }
+  .tc-mark .logo.xl { width: 140px; height: 140px; }
+  .players { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .players .pcard { padding: 0; }
+  .pcard .pc-top .rating { font-size: 28px; }
+  .pcard .pc-foot .name { font-size: 14px; }
+  .pcard .ava.xl { width: 100%; height: auto; }
+  .versus { clip-path: none; padding: 14px; }
+  .versus .side h3 { font-size: 24px; }
+  .versus .score { font-size: 48px; }
+  .versus .faces .ava.md { width: 30px; height: 30px; }
+  .map .mname { font-size: 22px; }
+  
